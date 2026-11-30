@@ -3114,11 +3114,18 @@ body.bpc-page {
   color: #00619b;
 }
 
+.bpc-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 .bpc-flyer-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 18px;
   padding: 9px 22px;
   border: 2px solid #5b6a48;
   border-radius: 14px;
