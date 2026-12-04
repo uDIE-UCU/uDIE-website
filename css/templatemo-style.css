@@ -5015,3 +5015,62 @@ body.bpc-page {
     padding-top: 0;
   }
 }
+
+/* agenda: session header row (session type + chair / moderator) above its talks */
+.bpc-session-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: 14px 0 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #e8f2f9;
+}
+
+.bpc-session-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #00619b;
+}
+
+.bpc-session-chair {
+  font-size: 13px;
+  color: #5a6f82;
+}
+
+.bpc-session-chair strong {
+  font-weight: 700;
+  color: #222;
+}
+
+.bpc-session-head.is-panel {
+  background: #e6f0da;
+}
+
+.bpc-session-head.is-panel .bpc-session-name {
+  color: #4d5a3c;
+}
+
+.bpc-session-head.is-opening {
+  background: #eef3f6;
+}
+
+.bpc-session-head.is-opening .bpc-session-name {
+  color: #5a6f82;
+}
+
+.bpc-session-head + .bpc-slot {
+  padding-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .bpc-session-head {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 12px;
+  }
+}
