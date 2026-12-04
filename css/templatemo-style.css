@@ -3609,7 +3609,7 @@ body.bpc-page {
 /* ACTIVITIES */
 .bpc-act-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin: 0 0 28px;
 }
@@ -4166,9 +4166,6 @@ body.bpc-page {
     height: 340px;
   }
 
-  .bpc-act-tabs {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   .bpc-act-tabs [role="tab"][aria-selected="true"]::after {
     display: none;
@@ -4467,5 +4464,554 @@ body.bpc-page {
 
   .bpc-activity {
     animation: none;
+  }
+}
+
+/* =====================
+   AGENDA (Day 1 / Day 2 tabs, toggled by js/bpc-workshop.js)
+   ===================== */
+.bpc-day-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 28px;
+}
+
+.bpc-day-tabs [role="tab"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 12px;
+  background: #fff;
+  border: 2px solid #d3e1ea;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.bpc-day-tabs [role="tab"]:hover {
+  border-color: #00619b;
+  box-shadow: 0 6px 18px rgba(0,40,88,0.1);
+  transform: translateY(-2px);
+}
+
+.bpc-day-tabs [role="tab"]:focus-visible {
+  outline: 3px solid #00619b;
+  outline-offset: 2px;
+}
+
+.bpc-day-tab-name {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #00619b;
+}
+
+.bpc-day-tab-date {
+  font-size: 14px;
+  color: #5a6f82;
+}
+
+.bpc-day-tabs [role="tab"][aria-selected="true"] {
+  background: #00619b;
+  border-color: #00619b;
+  box-shadow: 0 8px 22px rgba(0,60,110,0.28);
+  transform: none;
+}
+
+.bpc-day-tabs [aria-selected="true"] .bpc-day-tab-name { color: #fff; }
+.bpc-day-tabs [aria-selected="true"] .bpc-day-tab-date { color: #d6ecf8; }
+
+.bpc-day-tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 18px;
+  height: 18px;
+  background: #00619b;
+  border-radius: 3px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.bpc-agenda-day {
+  background: #f5f8fa;
+  border-radius: 24px;
+  padding: 14px 28px;
+  box-shadow: 0 2px 6px rgba(0,40,88,0.08), 0 14px 36px rgba(0,40,88,0.16);
+  animation: bpcActIn 0.25s ease;
+}
+
+.bpc-agenda-day[hidden] {
+  display: none;
+}
+
+.bpc-agenda-day:focus {
+  outline: none;
+}
+
+.bpc-agenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bpc-slot {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e3edf3;
+}
+
+.bpc-slot:last-child {
+  border-bottom: 0;
+}
+
+.bpc-slot-time span {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+}
+
+.bpc-slot-time small {
+  display: block;
+  font-size: 13px;
+  color: #5a6f82;
+}
+
+.bpc-slot-body {
+  border-left: 4px solid #00619b;
+  padding-left: 18px;
+}
+
+.bpc-slot-type {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #00619b;
+}
+
+.bpc-slot-body h4 {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #111;
+  margin: 0 0 6px;
+}
+
+.bpc-slot-body p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #333;
+  margin: 0 0 4px;
+}
+
+.bpc-slot-body p:last-child {
+  margin-bottom: 0;
+}
+
+.bpc-slot-who span {
+  font-weight: 700;
+  color: #111;
+}
+
+.bpc-slot-org {
+  color: #5a6f82 !important;
+}
+
+.bpc-slot-body a {
+  color: #00619b;
+  font-weight: 700;
+}
+
+/* slot kinds */
+.bpc-slot.is-panel .bpc-slot-body,
+.bpc-slot.is-mentoring .bpc-slot-body {
+  border-left-color: #5b6a48;
+}
+
+.bpc-slot.is-panel .bpc-slot-type,
+.bpc-slot.is-mentoring .bpc-slot-type {
+  color: #5b6a48;
+}
+
+.bpc-slot.is-mentoring .bpc-slot-body {
+  background: #e6f3d6;
+  border-radius: 0 14px 14px 0;
+  padding: 14px 18px;
+}
+
+.bpc-slot.is-ceremony .bpc-slot-body,
+.bpc-slot.is-social .bpc-slot-body {
+  border-left-color: #a9d3ea;
+}
+
+.bpc-slot.is-break {
+  padding: 12px 0;
+}
+
+.bpc-slot.is-break .bpc-slot-time span {
+  font-weight: 600;
+  color: #5a6f82;
+}
+
+.bpc-slot.is-break .bpc-slot-body {
+  border-left-color: transparent;
+}
+
+.bpc-slot.is-break .bpc-slot-body h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #5a6f82;
+  margin: 0;
+}
+
+.bpc-slot.is-break .bpc-slot-body h4 .fa {
+  margin-right: 6px;
+}
+
+.bpc-agenda-note {
+  text-align: center;
+  font-size: 14px;
+  color: #5a6f82;
+  margin: 24px 0 0;
+}
+
+.bpc-agenda-note a {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 700;
+  color: #5b6a48;
+}
+
+@media (max-width: 767px) {
+  .bpc-day-tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .bpc-day-tab-name {
+    font-size: 18px;
+  }
+
+  .bpc-day-tab-date {
+    font-size: 12px;
+  }
+
+  .bpc-agenda-day {
+    padding: 6px 16px;
+    border-radius: 18px;
+  }
+
+  .bpc-slot {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px 0;
+  }
+
+  .bpc-slot-time span,
+  .bpc-slot-time small {
+    display: inline;
+  }
+
+  .bpc-slot-time small::before {
+    content: " · ";
+  }
+
+  .bpc-slot-body {
+    padding-left: 12px;
+  }
+
+  .bpc-slot-body h4 {
+    font-size: 16px;
+  }
+
+  .bpc-slot-body p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bpc-agenda-day {
+    animation: none;
+  }
+}
+
+/* speaker photo placeholder (no photo yet) */
+.bpc-person-photo.is-placeholder svg {
+  width: 45%;
+  height: auto;
+  fill: rgba(0,97,155,0.28);
+}
+
+/* agenda: compact single column */
+.bpc-agenda-day {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 8px 28px;
+}
+
+.bpc-slot {
+  grid-template-columns: 110px 1fr;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.bpc-slot.is-break {
+  padding: 8px 0;
+}
+
+.bpc-slot-time span {
+  font-size: 14px;
+}
+
+.bpc-slot-time small {
+  font-size: 12px;
+}
+
+.bpc-slot-body {
+  padding-left: 14px;
+}
+
+.bpc-slot-type {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.bpc-slot-body h4 {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.bpc-slot-body p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 2px;
+}
+
+.bpc-slot.is-break .bpc-slot-body h4 {
+  font-size: 14px;
+}
+
+.bpc-slot.is-mentoring .bpc-slot-body {
+  padding: 10px 14px;
+}
+
+/* agenda: label on the left, "About ..." link on the upper right */
+.bpc-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 3px;
+}
+
+.bpc-slot-head .bpc-slot-type {
+  margin-bottom: 0;
+}
+
+.bpc-slot-body .bpc-slot-more {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #00619b;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .bpc-agenda-day {
+    padding: 4px 16px;
+  }
+
+  .bpc-slot {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .bpc-slot-body {
+    padding-left: 12px;
+  }
+
+  .bpc-slot-body h4 {
+    font-size: 15px;
+  }
+
+  .bpc-slot-body p {
+    font-size: 13px;
+  }
+}
+
+/* panels: smaller, dark grey description and panelist list */
+.bpc-slot.is-panel .bpc-slot-body p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #4a4a4a;
+}
+
+.bpc-slot.is-panel .bpc-slot-who span {
+  color: #333;
+}
+
+/* agenda: title color follows the session's bar color */
+.bpc-slot.is-talk .bpc-slot-body h4 {
+  color: #00619b;
+}
+
+.bpc-slot.is-panel .bpc-slot-body h4,
+.bpc-slot.is-mentoring .bpc-slot-body h4 {
+  color: #4d5a3c;
+}
+
+/* panels: panelist names as pills */
+.bpc-panelists {
+  margin-top: 8px;
+}
+
+.bpc-panelists-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #4d5a3c;
+}
+
+.bpc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bpc-pills li {
+  background: #e6f0da;
+  border: 1px solid #cfdfbc;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #3f4a32;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .bpc-pills li {
+    font-size: 11.5px;
+    white-space: normal;
+  }
+}
+
+/* agenda sits on the light-blue band: white card */
+.bpc-section-blue .bpc-agenda-day {
+  background: #fff;
+}
+/* agenda: session chair / moderator lines */
+.bpc-slot-body p.bpc-slot-chair {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #5a6f82;
+}
+
+.bpc-slot-body p.bpc-slot-chair span {
+  font-weight: 700;
+  color: #5a6f82;
+}
+
+.bpc-slot-body p.bpc-slot-chair strong {
+  font-weight: 600;
+  color: #333;
+}
+/* agenda: session chair / moderator tag in the upper right */
+.bpc-slot-body > p.bpc-slot-corner {
+  float: right;
+  max-width: 38%;
+  margin: 0 0 6px 20px;
+  text-align: right;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #333;
+}
+
+.bpc-slot-body > p.bpc-slot-corner span {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #5a6f82;
+}
+
+.bpc-slot-body > p.bpc-slot-corner strong {
+  font-weight: 600;
+  color: #333;
+}
+
+.bpc-slot-body::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+@media (max-width: 767px) {
+  .bpc-slot-body > p.bpc-slot-corner {
+    float: none;
+    max-width: none;
+    margin: 0 0 4px;
+    text-align: left;
+  }
+
+  .bpc-slot-body > p.bpc-slot-corner span {
+    display: inline;
+    margin-right: 4px;
+  }
+}
+/* agenda: talks that share a session chair are joined into one block */
+.bpc-slot.bpc-group-start {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.bpc-slot.bpc-group-start .bpc-slot-body {
+  padding-bottom: 12px;
+}
+
+.bpc-slot.bpc-group-cont {
+  padding-top: 0;
+}
+
+.bpc-slot.bpc-group-cont .bpc-slot-body,
+.bpc-slot.bpc-group-cont .bpc-slot-time {
+  padding-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .bpc-slot.bpc-group-start {
+    padding-bottom: 10px;
+  }
+
+  .bpc-slot.bpc-group-start .bpc-slot-body,
+  .bpc-slot.bpc-group-cont .bpc-slot-body {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .bpc-slot.bpc-group-cont .bpc-slot-time {
+    padding-top: 0;
   }
 }

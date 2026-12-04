@@ -16,7 +16,7 @@
   }
 
   /* =====================
-     TABS (speakers and activities): one panel visible at a time
+     TABS (speakers, agenda days and activities): one panel visible at a time
      ===================== */
   function setupTabs(list, onClick) {
     var tabs = toArray(list.querySelectorAll('[role="tab"]'));
@@ -53,6 +53,9 @@
   setupTabs(speakers.querySelector('.bpc-tablist'), function () {
     if (speakers.getBoundingClientRect().top < nav.offsetHeight) scrollToEl(speakers, 24);
   });
+
+  // Agenda: Day 1 / Day 2
+  setupTabs(document.querySelector('.bpc-day-tabs'), function () {});
 
   // Activities
   var actList = document.querySelector('.bpc-act-tabs');
