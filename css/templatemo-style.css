@@ -1515,6 +1515,20 @@ footer .contact-info ul li a {
   line-height: 1.6;
 }
 
+.pub-entry .pub-award {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 10px;
+  border: 1px solid #f3d36b;
+  border-radius: 4px;
+  background: #fff4c2;
+  color: #7a5a00;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
 .pub-entry a {
   color: #007BFF;
   text-decoration: none;
